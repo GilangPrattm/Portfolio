@@ -1,11 +1,10 @@
 import React from 'react'
 import { motion } from 'motion/react'
-import { Database, Server, GraduationCap, MapPin } from 'lucide-react'
+import { Database, Server, GraduationCap, MapPin, Code2 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { BentoCard } from '../components/BentoCard'
 import { TechSticker } from '../components/TechSticker'
-import { TerminalCard } from '../components/TerminalCard'
-import { EndpointCard } from '../components/EndpointCard'
+import { DeveloperConsoleCard } from '../components/DeveloperConsoleCard'
 import { ERDCard } from '../components/ERDCard'
 import { TechMarquee } from '../components/TechMarquee'
 import { SKILLS } from '../data/skills'
@@ -45,117 +44,117 @@ export const AboutSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Bento Grid Layout */}
+        {/* Bento Grid Layout Terpadu (4 Kartu Terfokus Berbasis Dark Glassmorphism) */}
         <motion.div
           variants={staggerContainerVariants}
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-50px' }}
-          className="grid grid-cols-1 gap-4 md:grid-cols-3 md:gap-6"
+          className="grid grid-cols-1 gap-6 md:grid-cols-3"
         >
-          {/* Row 1: Profil (2 Kolom) + Core Skills (1 Kolom) */}
+          {/* Row 1, Card 1 (2 Kolom): Narasi Rekayasa Backend & Profil Mahasiswa POLIJE */}
           <motion.div variants={fadeUpVariants} className="md:col-span-2">
-            <BentoCard variant="indigo" className="flex min-h-[260px] flex-col justify-between shadow-xl shadow-indigo-brand/20">
+            <BentoCard
+              variant="dark"
+              className="flex min-h-[300px] flex-col justify-between h-full"
+            >
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 font-mono text-xs font-medium text-white">
-                  <Server className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{t('about.cardProfileTag')}</span>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3 mb-4">
+                  <div className="inline-flex items-center gap-2 rounded-full bg-white/5 border border-white/10 px-3 py-1 font-mono text-xs font-medium text-white">
+                    <Server className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+                    <span>{t('about.cardProfileTag')}</span>
+                  </div>
+
+                  <div className="flex items-center gap-1.5 font-mono text-xs text-zinc-400">
+                    <MapPin className="h-3.5 w-3.5 text-coral shrink-0" aria-hidden="true" />
+                    <span>{t('about.location')}</span>
+                  </div>
                 </div>
-                <h3 className="mt-4 font-display text-2xl font-bold text-white md:text-3xl">
+
+                <h3 className="font-display text-2xl font-bold text-white md:text-3xl">
                   {t('about.cardProfileTitle')}
                 </h3>
-                <p className="mt-3 max-w-xl text-sm leading-relaxed text-white/90 md:text-base">
+                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-300 md:text-base">
                   {t('about.cardProfileDesc')}
                 </p>
               </div>
-              <div className="mt-6 flex flex-wrap items-center gap-2">
-                {['Clean Architecture', 'Relational Modeling', 'Maintainable Code'].map((pill) => (
-                  <span key={pill} className="rounded-lg bg-white/10 px-3 py-1 font-mono text-xs font-medium text-white">
-                    {pill}
-                  </span>
-                ))}
+
+              {/* 3 Metric & Status Highlights */}
+              <div className="mt-6 flex flex-wrap items-center gap-2.5 pt-4 border-t border-white/10">
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-200">
+                  <GraduationCap className="h-3.5 w-3.5 text-indigo-400 shrink-0" aria-hidden="true" />
+                  <span>{t('about.academicTitle')}</span>
+                </div>
+
+                <div className="inline-flex items-center gap-2 rounded-xl bg-white/5 border border-white/10 px-3 py-1.5 font-mono text-xs text-zinc-200">
+                  <Code2 className="h-3.5 w-3.5 text-coral shrink-0" aria-hidden="true" />
+                  <span>Clean Architecture & Relational DB</span>
+                </div>
+
+                <div className="inline-flex items-center gap-2 rounded-xl bg-mint/10 border border-mint/20 px-3 py-1.5 font-mono text-xs text-mint">
+                  <span className="h-1.5 w-1.5 rounded-full bg-mint animate-pulse" aria-hidden="true" />
+                  <span>{t('about.availabilityStatus')}</span>
+                </div>
               </div>
             </BentoCard>
           </motion.div>
 
-          <motion.div variants={fadeUpVariants} id="skills" className="scroll-mt-20">
-            <BentoCard variant="coral" className="flex min-h-[260px] flex-col justify-between shadow-lg shadow-coral/15">
+          {/* Row 1, Card 2 (1 Kolom): Developer Console Interaktif (API Endpoint + Artisan Terminal) */}
+          <motion.div variants={fadeUpVariants} className="md:col-span-1">
+            <DeveloperConsoleCard className="h-full min-h-[300px]" />
+          </motion.div>
+
+          {/* Row 2, Card 3 (2 Kolom): Arsitektur Data & Skema ERD Interaktif */}
+          <motion.div variants={fadeUpVariants} className="md:col-span-2">
+            <ERDCard className="h-full min-h-[300px]" />
+          </motion.div>
+
+          {/* Row 2, Card 4 (1 Kolom): Matriks Ekosistem Teknologi Inti & Eksplorasi */}
+          <motion.div variants={fadeUpVariants} id="skills" className="md:col-span-1 scroll-mt-20">
+            <BentoCard
+              variant="dark"
+              className="flex min-h-[300px] flex-col justify-between h-full"
+            >
               <div>
-                <div className="inline-flex items-center gap-2 rounded-full bg-ink/10 px-3 py-1 font-mono text-xs font-semibold text-ink">
-                  <Database className="h-3.5 w-3.5" aria-hidden="true" />
+                <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-400 border-b border-white/10 pb-3 mb-4">
+                  <Database className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
                   <span>{t('about.cardSkillsTag')}</span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-ink md:text-2xl">
+
+                <h3 className="font-display text-xl font-bold text-white md:text-2xl">
                   {t('about.cardSkillsTitle')}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
+                <p className="mt-2 text-sm leading-relaxed text-zinc-300">
                   {t('about.cardSkillsDesc')}
                 </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {coreSkills.map((skill) => (
-                  <TechSticker key={skill.id} skill={skill} size="sm" />
-                ))}
-              </div>
-            </BentoCard>
-          </motion.div>
 
-          {/* Row 2: Learning Skills + TerminalCard + EndpointCard */}
-          <motion.div variants={fadeUpVariants} className="md:col-span-1">
-            <BentoCard variant="mint" className="flex min-h-[260px] flex-col justify-between h-full shadow-lg shadow-mint/15">
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="h-2 w-2 rounded-full bg-ink animate-pulse" />
-                  <span className="font-mono text-xs font-semibold uppercase tracking-wider text-ink">
+                {/* Core Stack */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {coreSkills.map((skill) => (
+                    <TechSticker key={skill.id} skill={skill} size="sm" />
+                  ))}
+                </div>
+              </div>
+
+              {/* Learning / Exploration Stack */}
+              <div className="mt-6 border-t border-white/10 pt-4">
+                <div className="flex items-center gap-2 mb-2.5">
+                  <span className="h-1.5 w-1.5 rounded-full bg-mint animate-pulse" aria-hidden="true" />
+                  <span className="font-mono text-xs font-medium text-zinc-400">
                     {t('about.cardLearningTag')}
                   </span>
                 </div>
-                <h3 className="mt-4 font-display text-xl font-bold text-ink md:text-2xl">
-                  {t('about.cardLearningTitle')}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/85">
-                  {t('about.cardLearningDesc')}
-                </p>
-              </div>
-              <div className="mt-6 flex flex-wrap gap-2">
-                {learningSkills.map((skill) => (
-                  <TechSticker key={skill.id} skill={skill} size="sm" />
-                ))}
-              </div>
-            </BentoCard>
-          </motion.div>
-
-          <motion.div variants={fadeUpVariants} className="md:col-span-1">
-            <TerminalCard className="h-full" />
-          </motion.div>
-
-          <motion.div variants={fadeUpVariants} className="md:col-span-1">
-            <EndpointCard className="h-full" />
-          </motion.div>
-
-          {/* Row 3: ERDCard + Akademik & Lokasi */}
-          <motion.div variants={fadeUpVariants} className="md:col-span-2">
-            <ERDCard className="h-full" />
-          </motion.div>
-
-          <motion.div variants={fadeUpVariants} className="md:col-span-1">
-            <BentoCard variant="dark" className="flex flex-col justify-between h-full">
-              <div>
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-indigo-brand/20 text-indigo-brand mb-4">
-                  <GraduationCap className="h-6 w-6" aria-hidden="true" />
+                <div className="flex flex-wrap gap-2">
+                  {learningSkills.map((skill) => (
+                    <TechSticker key={skill.id} skill={skill} size="sm" />
+                  ))}
                 </div>
-                <h4 className="font-display text-lg font-bold text-white">{t('about.academicTitle')}</h4>
-                <p className="mt-1 text-xs text-zinc-300 leading-relaxed">{t('about.academicDesc')}</p>
-              </div>
-              <div className="mt-6 flex items-center gap-2 font-mono text-xs text-zinc-400 border-t border-white/10 pt-4">
-                <MapPin className="h-4 w-4 text-coral shrink-0" aria-hidden="true" />
-                <span>{t('about.location')}</span>
               </div>
             </BentoCard>
           </motion.div>
         </motion.div>
 
-        {/* Marquee Ikon Teknologi */}
+        {/* Marquee Ikon Teknologi Berjalan Halus di Bawah */}
         <motion.div
           variants={fadeUpVariants}
           initial="hidden"

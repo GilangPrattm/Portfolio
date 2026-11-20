@@ -44,7 +44,8 @@
     },
     "academicTitle": "Politeknik Negeri Jember (POLIJE)",
     "academicDesc": "Fokus pada Rekayasa Perangkat Lunak & Sistem Informasi",
-    "location": "Jember, Jawa Timur, Indonesia"
+    "location": "Jember, Jawa Timur, Indonesia",
+    "availabilityStatus": "Terbuka untuk Magang & Kolaborasi"
   },
   "projects": {
     "tag": "Portofolio Rekayasa",

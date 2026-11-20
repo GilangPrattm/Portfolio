@@ -20,7 +20,6 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
   word = 'PROJECT',
   id = 'projects-portal',
 }) => {
-
   return (
     <div
       id={id}
@@ -49,25 +48,25 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
         focusChar="O"
         fontFamily={FONT_FAMILY}
         fontWeight={900}
-        scrollLength={1.15}
+        scrollLength={1.0}
         interactive={true}
         annotations={false}
         style={
           {
             '--gp-paper': 'transparent',
             '--gp-ink': '#ffffff',
-            '--gp-field': '#ffffff',
-            '--gp-foreground': '#ffffff',
+            '--gp-field': '#faf7f2',
+            '--gp-foreground': '#18181b',
             fontFamily: FONT_FAMILY,
           } as React.CSSProperties
         }
         background={
-          /* Teks kata PROJECT berwarna putih murni (#ffffff) */
+          /* Warna latar portal dibuat tepat krem (#faf7f2) agar menyatu mulus dengan ConstellationGrid */
           <div
             style={{
               position: 'absolute',
               inset: 0,
-              backgroundColor: '#ffffff',
+              backgroundColor: '#faf7f2',
             }}
           />
         }

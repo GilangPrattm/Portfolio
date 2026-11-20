@@ -44,7 +44,8 @@
     },
     "academicTitle": "Politeknik Negeri Jember (POLIJE)",
     "academicDesc": "Focusing on Software Engineering & Information Systems",
-    "location": "Jember, East Java, Indonesia"
+    "location": "Jember, East Java, Indonesia",
+    "availabilityStatus": "Open for Internship & Collaboration"
   },
   "projects": {
     "tag": "Engineering Portfolio",

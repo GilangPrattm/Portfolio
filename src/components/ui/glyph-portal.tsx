@@ -325,11 +325,11 @@ export const GlyphPortal: React.FC<GlyphPortalProps> = ({
     const paint = (pos: number) => {
       const isMotionOff = reducedMotion.matches || !isFontReady || isFontTimedOut || !targetGlyph
       const prog = isMotionOff ? 0 : pos
-      const zoomProgress = clamp(prog / (hasChildren ? 0.78 : 0.94))
+      const zoomProgress = clamp(prog / (hasChildren ? 0.78 : 0.96))
       const easedProgress =
         zoomProgress < 0.5
-          ? 4 * zoomProgress ** 3
-          : 1 - (-2 * zoomProgress + 2) ** 3 / 2
+          ? 2 * zoomProgress ** 2
+          : 1 - (-2 * zoomProgress + 2) ** 2 / 2
 
       const currentScale = Math.exp(
         Math.log(baseScale) + Math.log(maxScale / baseScale) * easedProgress,

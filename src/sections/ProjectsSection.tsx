@@ -12,10 +12,19 @@ export const ProjectsSection: React.FC = () => {
     <section
       id="projects"
       aria-labelledby="projects-title"
-      className="relative mx-auto max-w-6xl px-4 sm:px-6 md:px-12 pt-16 pb-12 scroll-mt-24"
+      className="relative mx-auto max-w-6xl px-4 sm:px-6 md:px-12 pt-10 sm:pt-14 pb-12 scroll-mt-24"
     >
-      {/* Section Header */}
-      <div className="mb-8 max-w-2xl">
+      {/*
+       * Section Header dengan transisi halus (blur-to-sharp + float-up)
+       * yang langsung mulai terlihat begitu transisi portal kata PROJECT selesai.
+       */}
+      <motion.div
+        initial={{ opacity: 0, y: 28, filter: 'blur(8px)' }}
+        whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+        viewport={{ once: true, margin: '-20px' }}
+        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+        className="mb-8 max-w-2xl"
+      >
         <p className="font-mono text-xs font-semibold uppercase tracking-wider text-ink/60">
           {t('projects.tag')}
         </p>
@@ -28,14 +37,14 @@ export const ProjectsSection: React.FC = () => {
         <p className="mt-3 text-base leading-relaxed text-ink/80">
           {t('projects.desc')}
         </p>
-      </div>
+      </motion.div>
 
       {/* Bento Grid Proyek (Featured Project membentang 2 kolom) */}
       <motion.div
         variants={staggerContainerVariants}
         initial="hidden"
         whileInView="visible"
-        viewport={{ once: true, margin: '-50px' }}
+        viewport={{ once: true, margin: '-30px' }}
         className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6"
       >
         {PROJECTS.map((project) => (
