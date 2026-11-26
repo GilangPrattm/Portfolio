@@ -5,7 +5,7 @@ import { TextPortalTransition } from '../components/TextPortalTransition'
 import { ProjectsSection } from '../sections/ProjectsSection'
 import { ContactSection } from '../sections/ContactSection'
 import { TopoBackground } from '../components/TopoBackground'
-import { ConstellationGrid } from '../components/ui/constellation-grid'
+import { GridPulse } from '../components/ui/grid-pulse'
 
 /*
  * Layout Halaman Beranda — Alur Visual:
@@ -15,37 +15,31 @@ import { ConstellationGrid } from '../components/ui/constellation-grid'
  *  │  ┌──────────────────────────────────────────────────┐  │
  *  │  │  TopoBackground (tone="cream", WebGL GPU 60fps)  │  │
  *  │  │  Satu background animasi kontinyu dari atas ke   │  │
- *  │  │  bawah, memanjang menyelimuti Hero, Tentang,     │  │
- *  │  │  Keahlian, hingga Transisi Portal tanpa putus!   │  │
+ *  │  │  bawah, menyelimuti Hero, Tentang & Portal!     │  │
  *  │  └──────────────────────────────────────────────────┘  │
  *  │                                                        │
  *  │  1. HeroSection          (Page Paling Atas - Hitam)    │
  *  │  2. AboutSection         (Tentang & Keahlian - Hitam)  │
  *  │  3. TextPortalTransition (Kata "PROJECT" Zoom Menembus)│
- *  └────────────────────────────────────────────────────────┘
- *  ┌────────────────────────────────────────────────────────┐
- *  │  AREA TERANG (Bright Mode #faf7f2 / bg-cream, z-10)    │
- *  │  4. ProjectsSection      (Krem / Terang)               │
- *  │  5. ContactSection       (Krem / Terang)               │
- *  │  Background: ConstellationGrid (Kinetic Mesh + Radar)  │
+ *  │     └── children (Fade-In --gp-reveal -> Terkunci!):   │
+ *  │         ┌──────────────────────────────────────────┐   │
+ *  │         │  AREA TERANG (#faf7f2 / bg-cream)        │   │
+ *  │         │  4. ProjectsSection (Proyek Bento Grid)  │   │
+ *  │         │  5. ContactSection  (Kontak & Footer)    │   │
+ *  │         │  Background: GridPulse Color-Spectrum    │   │
+ *  │         └──────────────────────────────────────────┘   │
  *  └────────────────────────────────────────────────────────┘
  */
 export const HomePage: React.FC = () => {
   return (
     <div className="flex flex-col">
-      {/* ── 1. AREA GELAP (Hero + Tentang & Keahlian + Portal Transisi) ── */}
+      {/* ── AREA UTAMA (Hero + Tentang + Portal Transisi ke Proyek & Kontak) ── */}
       {/*
-       * relative z-20 mengisolasi stacking context area gelap di atas area terang.
-       * Memastikan kanvas interaktif seksi terang di bawah tidak pernah bocor (leaking)
-       * ataupun memunculkan kilatan putih saat pengguna menggulir ke atas (scroll up).
+       * overflow-clip memotong TopoBackground agar tidak bocor di luar kontainer,
+       * sambil menjaga seluruh elemen sticky (TopoBackground & GlyphPortal) tetap bekerja.
        */}
-      <div className="relative z-20 w-full bg-[#08090d] text-white">
-        {/*
-         * SATU background animasi kontinyu yang memanjang dari page paling atas
-         * (Hero) ke bawah (Tentang, Keahlian, sampai Portal).
-         * Menggunakan sticky top-0 h-screen dengan -mb-[100vh] sehingga tetap di
-         * viewport sepanjang area gelap tanpa membuat jarak/gap kosong.
-         */}
+      <div className="relative z-20 w-full overflow-clip bg-[#08090d] text-white">
+        {/* Background animasi kontinyu untuk area gelap (Hero -> About -> Portal) */}
         <div className="sticky top-0 h-screen w-full pointer-events-none -mb-[100vh] z-0 overflow-hidden">
           <TopoBackground
             tone="cream"
@@ -56,19 +50,28 @@ export const HomePage: React.FC = () => {
           />
         </div>
 
-        {/* Konten Area Gelap (relative z-10 agar berada di atas canvas animasi) */}
+        {/* Konten Utama */}
         <div className="relative z-10 flex flex-col">
           <HeroSection />
           <AboutSection />
-          <TextPortalTransition word="PROJECT" id="projects-portal" />
+
+          {/*
+           * TextPortalTransition membungkus langsung AREA TERANG sebagai children:
+           * - Zoom huruf "O" membuka penuh layar ke warna krem pada prog = 0.78
+           * - Halaman Proyek + GridPulse langsung naik menyatu & memudar halus (0 -> 1)
+           *   hingga terkunci rapat tepat di atas layar tanpa jeda ruang kosong.
+           */}
+          <TextPortalTransition word="PROJECT" id="projects-portal" scrollLength={1.7}>
+            <div className="relative w-full overflow-hidden bg-cream text-ink">
+              <GridPulse cell={24} reach={2.6} ambient={3} className="z-0" />
+              <div className="relative z-10">
+                <ProjectsSection />
+                <ContactSection />
+              </div>
+            </div>
+          </TextPortalTransition>
         </div>
       </div>
-
-      {/* ── 2. AREA TERANG (Proyek & Kontak dengan ConstellationGrid Interaktif Membentang Penuh) ── */}
-      <ConstellationGrid globalColor="white" className="relative z-10 w-full">
-        <ProjectsSection />
-        <ContactSection />
-      </ConstellationGrid>
     </div>
   )
 }

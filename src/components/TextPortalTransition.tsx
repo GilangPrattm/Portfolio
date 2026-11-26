@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useRef } from 'react'
 import { GlyphPortal } from './ui/glyph-portal'
+import { useScrollExitLock } from '../lib/useScrollExitLock'
 
 export interface TextPortalTransitionProps {
   /**
@@ -10,6 +11,15 @@ export interface TextPortalTransitionProps {
    * ID untuk anchor navigasi scroll.
    */
   id?: string
+  /**
+   * Panjang rasio scroll animasi portal (default 1.7 seperti referensi).
+   */
+  scrollLength?: number
+  /**
+   * Konten halaman lanjutan (misalnya seksi Proyek & Kontak) yang masuk mulus
+   * menyatu di akhir zoom dengan gradasi fade-in hingga terkunci penuh di layar.
+   */
+  children?: React.ReactNode
 }
 
 // Judul raksasa "PROJECT" memakai font utama (Verdana) agar konsisten
@@ -19,11 +29,23 @@ const FONT_FAMILY = 'Verdana, Geneva, Arial, sans-serif'
 export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
   word = 'PROJECT',
   id = 'projects-portal',
+  scrollLength = 1.7,
+  children,
 }) => {
+  const portalRef = useRef<HTMLDivElement | null>(null)
+
+  useScrollExitLock({
+    portalRef,
+    enabled: Boolean(children),
+    wheelThreshold: 650,
+    touchThreshold: 340,
+  })
+
   return (
     <div
+      ref={portalRef}
       id={id}
-      className="relative w-full overflow-clip select-none"
+      className="relative w-full overflow-clip"
       style={{
         containerType: 'inline-size',
         fontFamily: FONT_FAMILY,
@@ -41,6 +63,16 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
         #${id} [data-gp-pin] {
           background: transparent !important;
         }
+        /* Pastikan layer portal tetap di bawah konten lanjutan & tidak memblokir seleksi teks konten */
+        #${id} [data-gp-pin] {
+          z-index: 1;
+          user-select: none;
+        }
+        #${id} [data-gp-content] {
+          z-index: 2;
+          padding: 0 !important;
+          display: block !important;
+        }
       `}</style>
 
       <GlyphPortal
@@ -48,7 +80,7 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
         focusChar="O"
         fontFamily={FONT_FAMILY}
         fontWeight={900}
-        scrollLength={1.0}
+        scrollLength={scrollLength}
         interactive={true}
         annotations={false}
         style={
@@ -61,7 +93,7 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
           } as React.CSSProperties
         }
         background={
-          /* Warna latar portal dibuat tepat krem (#faf7f2) agar menyatu mulus dengan ConstellationGrid */
+          /* Warna latar portal dibuat tepat krem (#faf7f2) agar menyatu mulus dengan GridPulse */
           <div
             style={{
               position: 'absolute',
@@ -70,7 +102,9 @@ export const TextPortalTransition: React.FC<TextPortalTransitionProps> = ({
             }}
           />
         }
-      />
+      >
+        {children}
+      </GlyphPortal>
     </div>
   )
 }

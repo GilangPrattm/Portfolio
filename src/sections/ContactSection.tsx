@@ -104,9 +104,14 @@ export const ContactSection: React.FC = () => {
           </div>
         </BentoCard>
 
-        {/* Footer Terpadu di Bawah Kartu Kontak (Masih dalam satu hamparan kanvas topografi!) */}
+        {/* Footer Terpadu di Bawah Kartu Kontak (Masih dalam satu hamparan kanvas grid interaktif!) */}
         <footer className="pt-8 pb-4 text-center font-mono text-xs text-ink/65">
-          <p>&copy; {CURRENT_YEAR} {t('footer.copyright')}</p>
+          <p
+            data-grid-avoid
+            className="inline-block [text-shadow:0_0_8px_var(--color-cream),0_0_18px_var(--color-cream)]"
+          >
+            &copy; {CURRENT_YEAR} {t('footer.copyright')}
+          </p>
         </footer>
       </div>
     </section>

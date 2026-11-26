@@ -53,6 +53,14 @@ export const Navbar: React.FC = () => {
         return
       }
 
+      // Sinkronkan mode Dark -> Light Navbar tepat saat zoom portal membuka penuh (prog >= 0.78)
+      if (visibleSections.current.has('projects') && !visibleSections.current.has('contact')) {
+        const portalEl = document.querySelector<HTMLElement>('#projects-portal [data-gp-progress]')
+        const portalProg = portalEl ? Number(portalEl.dataset.gpProgress ?? 1) : 1
+        setActiveSection(portalProg >= 0.78 ? 'projects' : 'projects-portal')
+        return
+      }
+
       // Jika berada di paling atas halaman (Hero Section), reset highlight agar bersih
       if (window.scrollY < 200) {
         setActiveSection(null)
@@ -91,7 +99,12 @@ export const Navbar: React.FC = () => {
         }
 
         // Prioritas 2: Proyek atau Portal Proyek
-        if (visibleSections.current.has('projects')) {
+        // Karena #projects berada di dalam children portal, tunggu sampai zoom portal
+        // terbuka penuh (prog >= 0.78) sebelum Navbar berubah ke Light Mode.
+        const portalEl = document.querySelector<HTMLElement>('#projects-portal [data-gp-progress]')
+        const portalProg = portalEl ? Number(portalEl.dataset.gpProgress ?? 1) : 1
+
+        if (visibleSections.current.has('projects') && portalProg >= 0.78) {
           setActiveSection('projects')
           return
         }
@@ -124,7 +137,34 @@ export const Navbar: React.FC = () => {
       if (el) observer.observe(el)
     })
 
-    return () => observer.disconnect()
+    // Sinkronkan mode Dark/Light secara instan saat GlyphPortal memperbarui progress-nya di rAF
+    const portalProgressEl = document.querySelector<HTMLElement>('#projects-portal [data-gp-progress]')
+    const portalObserver = portalProgressEl
+      ? new MutationObserver(() => {
+          if (isManualClick.current) return
+          const isBottom =
+            window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 120
+          if (isBottom || visibleSections.current.has('contact')) return
+          const prog = Number(portalProgressEl.dataset.gpProgress ?? 1)
+          if (visibleSections.current.has('projects') && prog >= 0.78) {
+            setActiveSection('projects')
+          } else if (visibleSections.current.has('projects-portal')) {
+            setActiveSection('projects-portal')
+          }
+        })
+      : null
+
+    if (portalObserver && portalProgressEl) {
+      portalObserver.observe(portalProgressEl, {
+        attributes: true,
+        attributeFilter: ['data-gp-progress'],
+      })
+    }
+
+    return () => {
+      observer.disconnect()
+      portalObserver?.disconnect()
+    }
   }, [isHome])
 
   // ── 3. Dark Mode Navbar ───────────────────────────────────────────────────

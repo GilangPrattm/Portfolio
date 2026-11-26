@@ -367,13 +367,13 @@ export const GlyphPortal: React.FC<GlyphPortalProps> = ({
       field.style.clipPath = zoomProgress >= 1 ? 'none' : `url(#${clipId})`
 
       root.style.setProperty('--gp-caption', String(1 - smooth(0.01, 0.16, prog)))
-      root.style.setProperty('--gp-reveal', String(isMotionOff ? 1 : smooth(0.78, 0.9, prog)))
+      root.style.setProperty('--gp-reveal', String(isMotionOff ? 1 : smooth(0.78, 0.98, prog)))
       root.style.setProperty(
         '--gp-field-scale',
         String(1 + 0.16 * smooth(0, 0.82, prog)),
       )
       root.style.setProperty('--gp-caption-hit', prog < 0.08 ? 'auto' : 'none')
-      root.dataset.gpEntered = String(prog >= 0.9)
+      root.dataset.gpEntered = String(prog >= 0.88)
       root.dataset.gpProgress = prog.toFixed(5)
 
       if (prog !== lastProgress) {

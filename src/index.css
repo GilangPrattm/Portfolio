@@ -3,6 +3,9 @@
 @theme {
   --color-cream: #faf7f2;
   --color-ink: #18181b;
+  --color-background: #faf7f2;
+  --color-foreground: #18181b;
+  --color-border: rgba(24, 24, 27, 0.12);
   --color-indigo-brand: #5b5bf0;
   --color-coral: #ff7a59;
   --color-mint: #10b981; /* 10% Sekunder 2: Emerald Tech Green (Server Online, 200 OK, Git Commit) */
